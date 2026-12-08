@@ -1,0 +1,29 @@
+===== Question D.2 : cle grpc.prt (repli sur 9090)
+$ java -Dtp6.cle-grpc=grpc.prt -jar historique-service.jar
+Picked up JAVA_TOOL_OPTIONS: -Dtp6.cle-grpc=grpc.prt
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"somme","a":8,"b":2}'
+HTTP/1.1 503 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:43:12 GMT
+Connection: close
+
+{"erreur":"calcul-service injoignable (gRPC UNAVAILABLE)"}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"somme","a":8,"b":2}'
+HTTP/1.1 503 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:43:12 GMT
+Connection: close
+
+{"erreur":"calcul-service injoignable (gRPC UNAVAILABLE)"}
+
+$ console historique-service
+[historique-service] nouveau canal gRPC vers 169.254.83.107:9090 (canaux ouverts : 1)
+[historique-service] gRPC -> 169.254.83.107:9090 : somme
+[historique-service] gRPC -> 169.254.83.107:9090 : somme
+
+$ netstat : qui ecoute sur le port 9090 ?
+(personne : connexion refusee)

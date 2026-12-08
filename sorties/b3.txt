@@ -1,0 +1,87 @@
+===== B.3 mvn clean compile
+$ cd calcul-service && mvn clean compile
+[INFO] ---------------------< com.exemple:calcul-service >---------------------
+[INFO] Building calcul-service 0.0.1-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] --- clean:3.5.0:clean (default-clean) @ calcul-service ---
+[INFO] --- protobuf:4.0.3:generate (default) @ calcul-service ---
+[INFO] Generating source code from 1 proto source file and 0 descriptor files (discovered a total of 1 proto source file and 0 descriptor files)
+[INFO] --- resources:3.3.1:resources (default-resources) @ calcul-service ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] --- compiler:3.14.1:compile (default-compile) @ calcul-service ---
+[INFO] Compiling 13 source files with javac [debug parameters release 17] to target\classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  05:09 min
+$ ls target/generated-sources/protobuf/com/exemple/calcul/grpc/
+CalculGrpc.java
+CalculProto.java
+CalculReponse.java
+CalculReponseOrBuilder.java
+CalculRequest.java
+CalculRequestOrBuilder.java
+===== B.3 code genere : CalculGrpc.java
+$ CalculGrpc.java, lignes 110 a 150 (CalculImplBase)
+   * <pre>
+   * Le service de calcul : une methode unaire, equivalent gRPC de
+   * GET /calcul/{operateur}?a=..&amp;b=.. (TP3, TP4)
+   * </pre>
+   */
+  public interface AsyncService {
+
+    /**
+     */
+    default void calculer(com.exemple.calcul.grpc.CalculRequest request,
+        io.grpc.stub.StreamObserver<com.exemple.calcul.grpc.CalculReponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getCalculerMethod(), responseObserver);
+    }
+  }
+
+  /**
+   * Base class for the server implementation of the service Calcul.
+   * <pre>
+   * Le service de calcul : une methode unaire, equivalent gRPC de
+   * GET /calcul/{operateur}?a=..&amp;b=.. (TP3, TP4)
+   * </pre>
+   */
+  public static abstract class CalculImplBase
+      implements io.grpc.BindableService, AsyncService {
+
+    @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
+      return CalculGrpc.bindService(this);
+    }
+  }
+
+  /**
+   * A stub to allow clients to do asynchronous rpc calls to service Calcul.
+   * <pre>
+   * Le service de calcul : une methode unaire, equivalent gRPC de
+   * GET /calcul/{operateur}?a=..&amp;b=.. (TP3, TP4)
+   * </pre>
+   */
+  public static final class CalculStub
+      extends io.grpc.stub.AbstractAsyncStub<CalculStub> {
+    private CalculStub(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+$ CalculGrpc.java, lignes 205 a 225 (CalculBlockingStub)
+      extends io.grpc.stub.AbstractBlockingStub<CalculBlockingStub> {
+    private CalculBlockingStub(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      super(channel, callOptions);
+    }
+
+    @java.lang.Override
+    protected CalculBlockingStub build(
+        io.grpc.Channel channel, io.grpc.CallOptions callOptions) {
+      return new CalculBlockingStub(channel, callOptions);
+    }
+
+    /**
+     */
+    public com.exemple.calcul.grpc.CalculReponse calculer(com.exemple.calcul.grpc.CalculRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCalculerMethod(), getCallOptions(), request);
+    }
+  }
+
+  /**

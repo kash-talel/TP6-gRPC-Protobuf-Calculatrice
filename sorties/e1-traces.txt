@@ -1,0 +1,4 @@
+$ console calcul-service 8081
+  [calcul-service:8081] somme 2+3      (requete 2 : REST, sans "gRPC")
+$ console calcul-service 8083
+  [calcul-service:8083] gRPC soustraction 10,4      (requete 1 : passerelle -> historique -> gRPC)

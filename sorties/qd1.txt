@@ -1,0 +1,25 @@
+===== Question D.1 : six envois de la requete 1
+{"id":4,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":5,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":6,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":7,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":8,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":9,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+$ console historique-service
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+$ console calcul-service 8081
+[calcul-service:8081] gRPC somme 8,2
+[calcul-service:8081] gRPC somme 8,2
+[calcul-service:8081] gRPC somme 8,2
+$ console calcul-service 8083
+[calcul-service:8083] gRPC somme 8,2
+[calcul-service:8083] gRPC somme 8,2
+[calcul-service:8083] gRPC somme 8,2
+$ canaux crees depuis le demarrage de historique-service
+[historique-service] nouveau canal gRPC vers 169.254.83.107:9091 (canaux ouverts : 1)
+[historique-service] nouveau canal gRPC vers 169.254.83.107:9093 (canaux ouverts : 2)

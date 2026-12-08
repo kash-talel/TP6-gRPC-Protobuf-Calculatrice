@@ -1,0 +1,30 @@
+===== E.2 commit + refresh de 8081 seulement
+$ curl -X POST http://localhost:8081/actuator/refresh
+["config.client.version","calcul.message","calcul.max-operande"]
+
+$ grpc call localhost:9091 '{"operateur":"somme","a":600,"b":1}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"somme","a":600,"b":1}   (12 octets Protobuf)
+Statut : 3 INVALID_ARGUMENT   (146 ms)
+Detail : Erreur : operande hors limite (max 500)
+
+$ grpc call localhost:9093 '{"operateur":"somme","a":600,"b":1}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"somme","a":600,"b":1}   (12 octets Protobuf)
+Statut : 0 OK   (146 ms)
+Reponse (24 octets Protobuf) : {"operateur":"somme","a":600,"b":1,"resultat":601.0,"port":8083}
+===== E.2 requete 3 : quatre envois a historique-service
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+{"id":11,"operateur":"somme","a":600,"b":1,"resultat":601.0}  -> HTTP 201
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+{"id":12,"operateur":"somme","a":600,"b":1,"resultat":601.0}  -> HTTP 201
+===== E.2 requete 4 : refresh de 8083 puis quatre envois
+$ curl -X POST http://localhost:8083/actuator/refresh
+["config.client.version","calcul.message","calcul.max-operande"]
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+{"erreur":"Erreur : operande hors limite (max 500)"}  -> HTTP 400
+===== E.2 remise a 2000
+$ refresh 8081
+["config.client.version","calcul.message","calcul.max-operande"]
+$ refresh 8083
+["config.client.version","calcul.message","calcul.max-operande"]

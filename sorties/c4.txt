@@ -1,0 +1,100 @@
+===== C.4 verifications
+
+$ curl -i http://localhost:9999/calcul-service/default
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 974
+Date: Tue, 08 Dec 2026 13:39:14 GMT
+
+{"name":"calcul-service","profiles":["default"],"label":null,"version":"e078990b7d76423397ece381ee5b34a008df64d8","state":"","propertySources":[{"name":"file:///C:/Users/kash_talel/microservices/TP6/calculatrice-config-repo/calcul-service.properties","source":{"calcul.max-operande":"2000","calcul.message":"Limite relevee a 2000 (TP5, E.1)","eureka.instance.metadata-map.grpc.port":"${spring.grpc.server.port}"}},{"name":"file:///C:/Users/kash_talel/microservices/TP6/calculatrice-config-repo/application.properties","source":{"eureka.instance.instance-id":"${spring.application.name}:${server.port}","eureka.instance.prefer-ip-address":"true","eureka.instance.lease-renewal-interval-in-seconds":"5","eureka.instance.lease-expiration-duration-in-seconds":"10","eureka.client.registry-fetch-interval-seconds":"5","spring.cloud.loadbalancer.cache.ttl":"5s","server.forward-headers-strategy":"framework","calculatrice.equipe":"Equipe Calculatrice - FSS (modification E.3)"}}]}
+
+$ curl -i 'http://localhost:8081/calcul/somme?a=2&b=3'
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 1
+Date: Tue, 08 Dec 2026 13:39:14 GMT
+
+5
+
+$ curl -i http://localhost:8761/eureka/apps/CALCUL-SERVICE
+HTTP/1.1 200 
+Content-Type: application/xml
+Content-Length: 3112
+Date: Tue, 08 Dec 2026 13:39:14 GMT
+
+<application>
+  <name>CALCUL-SERVICE</name>
+  <instance>
+    <instanceId>calcul-service:8083</instanceId>
+    <hostName>169.254.83.107</hostName>
+    <app>CALCUL-SERVICE</app>
+    <ipAddr>169.254.83.107</ipAddr>
+    <status>UP</status>
+    <overriddenstatus>UNKNOWN</overriddenstatus>
+    <port enabled="true">8083</port>
+    <securePort enabled="false">443</securePort>
+    <countryId>1</countryId>
+    <dataCenterInfo class="com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo">
+      <name>MyOwn</name>
+    </dataCenterInfo>
+    <leaseInfo>
+      <renewalIntervalInSecs>5</renewalIntervalInSecs>
+      <durationInSecs>10</durationInSecs>
+      <registrationTimestamp>1796737126835</registrationTimestamp>
+      <lastRenewalTimestamp>1796737161887</lastRenewalTimestamp>
+      <evictionTimestamp>0</evictionTimestamp>
+      <serviceUpTimestamp>1796737126835</serviceUpTimestamp>
+    </leaseInfo>
+    <metadata>
+      <grpc.port>9093</grpc.port>
+      <management.port>8083</management.port>
+    </metadata>
+    <homePageUrl>http://169.254.83.107:8083/</homePageUrl>
+    <statusPageUrl>http://169.254.83.107:8083/actuator/info</statusPageUrl>
+    <healthCheckUrl>http://169.254.83.107:8083/actuator/health</healthCheckUrl>
+    <vipAddress>calcul-service</vipAddress>
+    <secureVipAddress>calcul-service</secureVipAddress>
+    <isCoordinatingDiscoveryServer>false</isCoordinatingDiscoveryServer>
+    <lastUpdatedTimestamp>1796737126835</lastUpdatedTimestamp>
+    <lastDirtyTimestamp>1796737126764</lastDirtyTimestamp>
+    <actionType>ADDED</actionType>
+  </instance>
+  <instance>
+    <instanceId>calcul-service:8081</instanceId>
+    <hostName>169.254.83.107</hostName>
+    <app>CALCUL-SERVICE</app>
+    <ipAddr>169.254.83.107</ipAddr>
+    <status>UP</status>
+    <overriddenstatus>UNKNOWN</overriddenstatus>
+    <port enabled="true">8081</port>
+    <securePort enabled="false">443</securePort>
+    <countryId>1</countryId>
+    <dataCenterInfo class="com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo">
+      <name>MyOwn</name>
+    </dataCenterInfo>
+    <leaseInfo>
+      <renewalIntervalInSecs>5</renewalIntervalInSecs>
+      <durationInSecs>10</durationInSecs>
+      <registrationTimestamp>1796737112820</registrationTimestamp>
+      <lastRenewalTimestamp>1796737162962</lastRenewalTimestamp>
+      <evictionTimestamp>0</evictionTimestamp>
+      <serviceUpTimestamp>1796737112820</serviceUpTimestamp>
+    </leaseInfo>
+    <metadata>
+      <grpc.port>9091</grpc.port>
+      <management.port>8081</management.port>
+    </metadata>
+    <homePageUrl>http://169.254.83.107:8081/</homePageUrl>
+    <statusPageUrl>http://169.254.83.107:8081/actuator/info</statusPageUrl>
+    <healthCheckUrl>http://169.254.83.107:8081/actuator/health</healthCheckUrl>
+    <vipAddress>calcul-service</vipAddress>
+    <secureVipAddress>calcul-service</secureVipAddress>
+    <isCoordinatingDiscoveryServer>false</isCoordinatingDiscoveryServer>
+    <lastUpdatedTimestamp>1796737112820</lastUpdatedTimestamp>
+    <lastDirtyTimestamp>1796737112748</lastDirtyTimestamp>
+    <actionType>ADDED</actionType>
+  </instance>
+</application>
+
+$ curl -i http://localhost:9091   (navigateur : HTTP/1.1 sur un port gRPC)
+(code de sortie curl : 0)

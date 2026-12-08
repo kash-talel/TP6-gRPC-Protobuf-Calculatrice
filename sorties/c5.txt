@@ -1,0 +1,58 @@
+===== C.5 reflexion
+
+$ grpc list localhost:9091 
+Services publies par reflexion (grpc.reflection.v1) :
+  grpc.health.v1.Health
+      rpc Check (grpc.health.v1.HealthCheckRequest) returns (grpc.health.v1.HealthCheckResponse)
+      rpc Watch (grpc.health.v1.HealthCheckRequest) returns (stream grpc.health.v1.HealthCheckResponse)
+  calcul.Calcul
+      rpc Calculer (calcul.CalculRequest) returns (calcul.CalculReponse)
+      message CalculRequest { string operateur = 1; int32 a = 2; int32 b = 3 }
+      message CalculReponse { string operateur = 1; int32 a = 2; int32 b = 3; double resultat = 4; int32 port = 5 }
+  grpc.reflection.v1.ServerReflection
+      rpc ServerReflectionInfo (grpc.reflection.v1.ServerReflectionRequest) returns (stream grpc.reflection.v1.ServerReflectionResponse)
+===== C.5 appels directs
+
+$ grpc call localhost:9091 '{"operateur":"somme","a":8,"b":2}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"somme","a":8,"b":2}   (11 octets Protobuf)
+Statut : 0 OK   (151 ms)
+Reponse (23 octets Protobuf) : {"operateur":"somme","a":8,"b":2,"resultat":10.0,"port":8081}
+
+$ grpc call localhost:9093 '{"operateur":"produit","a":6,"b":7}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"produit","a":6,"b":7}   (13 octets Protobuf)
+Statut : 0 OK   (408 ms)
+Reponse (25 octets Protobuf) : {"operateur":"produit","a":6,"b":7,"resultat":42.0,"port":8083}
+
+$ grpc call localhost:9091 '{"operateur":"division","a":7,"b":2}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"division","a":7,"b":2}   (14 octets Protobuf)
+Statut : 0 OK   (146 ms)
+Reponse (26 octets Protobuf) : {"operateur":"division","a":7,"b":2,"resultat":3.5,"port":8081}
+
+$ grpc call localhost:9091 '{"operateur":"division","a":7,"b":0}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"division","a":7,"b":0}   (12 octets Protobuf)
+Statut : 3 INVALID_ARGUMENT   (146 ms)
+Detail : Erreur : Division par 0 impossible
+
+$ grpc call localhost:9091 '{"operateur":"racine","a":9,"b":0}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"racine","a":9,"b":0}   (10 octets Protobuf)
+Statut : 3 INVALID_ARGUMENT   (146 ms)
+Detail : Erreur : Operateur inconnu : racine
+
+$ grpc call localhost:9091 '{"operateur":"somme","a":5000,"b":1}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"somme","a":5000,"b":1}   (12 octets Protobuf)
+Statut : 3 INVALID_ARGUMENT   (147 ms)
+Detail : Erreur : operande hors limite (max 2000)
+
+$ grpc call localhost:9091 '{"operateur":"somme"}'
+Methode : calcul.Calcul/Calculer   message envoye : {"operateur":"somme"}   (7 octets Protobuf)
+Statut : 0 OK   (151 ms)
+Reponse (10 octets Protobuf) : {"operateur":"somme","port":8081}
+===== C.5 comparaison REST
+
+$ curl -i 'http://localhost:8081/calcul/somme?a=8&b=2'
+HTTP/1.1 200 
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 2
+Date: Tue, 08 Dec 2026 13:39:24 GMT
+
+10

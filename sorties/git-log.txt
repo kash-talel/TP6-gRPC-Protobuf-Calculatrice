@@ -1,0 +1,9 @@
+62f5336 Limite de calcul-service remise a 2000
+99fc0a3 Limite de calcul-service abaissee a 500
+e078990 Port gRPC de calcul-service publie dans Eureka
+9d5f14a TP6 prerequis : message de calcul-service
+fe46089 TP6 prerequis : historique remis a 50 operations (profil default)
+96cebf6 Question E.3 : message modifie puis valide
+cbbd8b5 Limite d'historique-service abaissee a 2, nom d'equipe modifie
+fbbb049 Limite de calcul-service relevee a 2000
+1b63a62 Configuration initiale de la calculatrice

@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+logs/
+calculatrice-config-repo/
+logs-*.out
+outils/grpc-client/cp.txt

@@ -1,0 +1,15 @@
+===== D.4 requetes 1 a 3 : consoles
+{"id":1,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":2,"operateur":"produit","a":6,"b":7,"resultat":42.0}  -> HTTP 201
+{"id":3,"operateur":"division","a":7,"b":2,"resultat":3.5}  -> HTTP 201
+$ console historique-service
+[historique-service] nouveau canal gRPC vers 169.254.83.107:9091 (canaux ouverts : 1)
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] nouveau canal gRPC vers 169.254.83.107:9093 (canaux ouverts : 2)
+[historique-service] gRPC -> 169.254.83.107:9093 : produit
+[historique-service] gRPC -> 169.254.83.107:9091 : division
+$ console calcul-service 8081
+[calcul-service:8081] gRPC somme 8,2
+[calcul-service:8081] gRPC division 7,2
+$ console calcul-service 8083
+[calcul-service:8083] gRPC produit 6,7

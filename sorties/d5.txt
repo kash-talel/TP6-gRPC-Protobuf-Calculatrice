@@ -1,0 +1,45 @@
+===== D.5 t = 0 s apres l'arret de 8083
+{"id":3,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"erreur":"calcul-service injoignable (gRPC UNAVAILABLE)"}  -> HTTP 503
+{"id":4,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"erreur":"calcul-service injoignable (gRPC UNAVAILABLE)"}  -> HTTP 503
+===== D.5 t = 42 s apres l'arret de 8083
+{"id":5,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":6,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":7,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":8,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+===== D.5 t = 87 s apres l'arret de 8083
+{"id":9,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":10,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":11,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":12,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+
+$ console historique-service (12 derniers appels)
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+===== D.5 apres relance de 8083 (45 s)
+{"id":13,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":14,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":15,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+{"id":16,"operateur":"somme","a":8,"b":2,"resultat":10.0}  -> HTTP 201
+$ console historique-service
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+[historique-service] gRPC -> 169.254.83.107:9093 : somme
+[historique-service] gRPC -> 169.254.83.107:9091 : somme
+$ console calcul-service 8081
+[calcul-service:8081] gRPC somme 8,2
+[calcul-service:8081] gRPC somme 8,2
+$ console calcul-service 8083
+[calcul-service:8083] gRPC somme 8,2
+[calcul-service:8083] gRPC somme 8,2

@@ -1,0 +1,26 @@
+===== C.4 annuaire : metadonnees des instances
+$ curl -s http://localhost:8761/eureka/apps/CALCUL-SERVICE   (extrait indente)
+<application>
+  <name>CALCUL-SERVICE</name>
+  <instance>
+    <instanceId>calcul-service:8083</instanceId>
+    <ipAddr>169.254.83.107</ipAddr>
+    <status>UP</status>
+    <port enabled="true">8083</port>
+      <name>MyOwn</name>
+    <metadata>
+      <grpc.port>9093</grpc.port>
+      <management.port>8083</management.port>
+    </metadata>
+  </instance>
+  <instance>
+    <instanceId>calcul-service:8081</instanceId>
+    <ipAddr>169.254.83.107</ipAddr>
+    <status>UP</status>
+    <port enabled="true">8081</port>
+      <name>MyOwn</name>
+    <metadata>
+      <grpc.port>9091</grpc.port>
+      <management.port>8081</management.port>
+    </metadata>
+  </instance>

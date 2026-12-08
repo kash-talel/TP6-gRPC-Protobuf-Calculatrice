@@ -1,0 +1,29 @@
+===== eureka-service (8761)
+$ java -jar ... (eureka-service (8761))
+2026-12-08T14:38:14.176+01:00  Tomcat started on port 8761 (http) with context path '/'
+===== config-service (9999)
+$ java -jar ... (config-service (9999))
+2026-12-08T14:38:21.970+01:00  Tomcat started on port 9999 (http) with context path '/'
+2026-12-08T14:38:22.086+01:00  DiscoveryClient_CONFIG-SERVICE/config-service:9999 - registration status: 204
+===== calcul-service 8081 / 9091
+$ java -jar ... (calcul-service 8081 / 9091)
+2026-12-08T14:38:25.196+01:00  Located environment: name=calcul-service, profiles=[default], label=null, version=e078990b7d76423397ece381ee5b34a008df64d8, state=
+2026-12-08T14:38:32.791+01:00  Tomcat started on port 8081 (http) with context path '/'
+2026-12-08T14:38:32.824+01:00  DiscoveryClient_CALCUL-SERVICE/calcul-service:8081 - registration status: 204
+2026-12-08T14:38:34.859+01:00  gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9091]
+2026-12-08T14:41:50.997+01:00  Located environment: name=calcul-service, profiles=[default], label=null, version=99fc0a3c2065e19dd519d4f388ace3e1f28ac2f5, state=
+===== calcul-service 8083 / 9093
+$ java -jar ... (calcul-service 8083 / 9093)
+2026-12-08T14:45:11.063+01:00  Located environment: name=calcul-service, profiles=[default], label=null, version=62f53369538bae6995b094eafc95f4cf314cf934, state=
+2026-12-08T14:45:16.406+01:00  Tomcat started on port 8083 (http) with context path '/'
+2026-12-08T14:45:16.423+01:00  DiscoveryClient_CALCUL-SERVICE/calcul-service:8083 - registration status: 204
+2026-12-08T14:45:17.768+01:00  gRPC Server started, listening on address: [/[0:0:0:0:0:0:0:0]:9093]
+===== historique-service (8082)
+$ java -jar ... (historique-service (8082))
+2026-12-08T14:43:17.782+01:00  Located environment: name=historique-service, profiles=[default], label=null, version=62f53369538bae6995b094eafc95f4cf314cf934, state=
+2026-12-08T14:43:27.243+01:00  Tomcat started on port 8082 (http) with context path '/'
+2026-12-08T14:43:27.270+01:00  DiscoveryClient_HISTORIQUE-SERVICE/historique-service:8082 - registration status: 204
+===== gateway-service (8888)
+$ java -jar ... (gateway-service (8888))
+2026-12-08T14:41:33.437+01:00  DiscoveryClient_GATEWAY-SERVICE/gateway-service:8888 - registration status: 204
+2026-12-08T14:41:33.643+01:00  Netty started on port 8888 (http)

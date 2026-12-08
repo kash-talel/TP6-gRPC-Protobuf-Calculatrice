@@ -1,0 +1,71 @@
+===== D.4 historique-service (port 8082)
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"somme","a":8,"b":2}'
+HTTP/1.1 201 
+Location: http://localhost:8082/operations/1
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+
+{"id":1,"operateur":"somme","a":8,"b":2,"resultat":10.0}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"produit","a":6,"b":7}'
+HTTP/1.1 201 
+Location: http://localhost:8082/operations/2
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+
+{"id":2,"operateur":"produit","a":6,"b":7,"resultat":42.0}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"division","a":7,"b":2}'
+HTTP/1.1 201 
+Location: http://localhost:8082/operations/3
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+
+{"id":3,"operateur":"division","a":7,"b":2,"resultat":3.5}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"division","a":7,"b":0}'
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+Connection: close
+
+{"erreur":"Erreur : Division par 0 impossible"}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"racine","a":9,"b":0}'
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+Connection: close
+
+{"erreur":"Operateur inconnu : racine"}
+
+$ curl -i -X POST http://localhost:8082/operations -H 'Content-Type: application/json' -d '{"operateur":"produit","a":5000,"b":2}'
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+Connection: close
+
+{"erreur":"Erreur : operande hors limite (max 2000)"}
+
+$ curl -i http://localhost:8082/operations
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 176
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+
+[{"id":1,"operateur":"somme","a":8,"b":2,"resultat":10.0},{"id":2,"operateur":"produit","a":6,"b":7,"resultat":42.0},{"id":3,"operateur":"division","a":7,"b":2,"resultat":3.5}]
+
+$ curl -i -X PUT http://localhost:8082/operations/2 -H 'Content-Type: application/json' -d '{"operateur":"somme","a":6,"b":7}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Tue, 08 Dec 2026 13:39:25 GMT
+
+{"id":2,"operateur":"somme","a":6,"b":7,"resultat":13.0}
